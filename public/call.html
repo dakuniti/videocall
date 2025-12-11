@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoCall - 通話中</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/call.css">
+</head>
+
+<body>
+    <div class="call-container">
+        <!-- Room Info -->
+        <div class="room-info">
+            <h3>ルームID</h3>
+            <p>
+                <span id="roomIdDisplay">Loading...</span>
+                <button class="copy-btn" id="copyRoomId" data-tooltip="コピー">📋</button>
+            </p>
+        </div>
+
+        <!-- Participants Count -->
+        <div class="participants-count">
+            <span id="participantCount">👥 1</span>
+        </div>
+
+        <!-- Video Grid -->
+        <div class="video-grid" id="videoGrid">
+            <div class="video-wrapper">
+                <video id="localVideo" autoplay muted playsinline></video>
+                <div class="video-label" id="localLabel">あなた</div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn" id="toggleMic" data-tooltip="マイク">
+                🎤
+            </button>
+            <button class="control-btn" id="toggleCamera" data-tooltip="カメラ">
+                📹
+            </button>
+            <button class="control-btn" id="toggleScreenShare" data-tooltip="画面共有">
+                🖥️
+            </button>
+            <button class="control-btn" id="toggleChat" data-tooltip="チャット">
+                💬
+            </button>
+            <button class="control-btn danger" id="hangupBtn" data-tooltip="通話を終了">
+                📞
+            </button>
+        </div>
+
+        <!-- Chat Sidebar -->
+        <div class="chat-sidebar" id="chatSidebar">
+            <div class="chat-header">
+                <h3>チャット</h3>
+                <button class="close-chat" id="closeChat">&times;</button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="メッセージを入力...">
+                <button id="sendMessage">送信</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="/js/call.js"></script>
+</body>
+
+</html>

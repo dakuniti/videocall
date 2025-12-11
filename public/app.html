@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoCall - ダッシュボード</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .app-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 100vh;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+        }
+
+        .sidebar {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: var(--spacing-md);
+            height: fit-content;
+            position: sticky;
+            top: var(--spacing-md);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
+            background: var(--bg-darker);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+        }
+
+        .user-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-info p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .menu-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .menu-section h4 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: 0.05em;
+        }
+
+        .menu-item {
+            padding: var(--spacing-sm);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        .main-content {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: var(--spacing-xl);
+        }
+
+        .content-header {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .content-header h1 {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .action-card {
+            background: var(--bg-darker);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .action-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .action-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .action-card h3 {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .action-card p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .room-input-group {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+
+        .room-input-group input {
+            flex: 1;
+            padding: 0.875rem;
+            background: var(--bg-darker);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .room-input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .call-history {
+            margin-top: var(--spacing-xl);
+        }
+
+        .call-history h2 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .history-item {
+            background: var(--bg-darker);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .history-item:hover {
+            border-color: var(--primary);
+        }
+
+        .history-info {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .history-icon {
+            font-size: 2rem;
+        }
+
+        .history-details h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .history-details p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .history-duration {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <img src="" alt="Avatar" class="user-avatar" id="userAvatar">
+                <div class="user-info">
+                    <h3 id="userName">Loading...</h3>
+                    <p id="userEmail">Loading...</p>
+                    <p style="font-size: 0.75rem; color: var(--primary); margin-top: 0.25rem;">
+                        ID: <span id="userFriendCode">...</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h4>メニュー</h4>
+                <div class="menu-item active" data-view="home">
+                    <span>🏠</span>
+                    <span>ホーム</span>
+                </div>
+                <div class="menu-item" data-view="friends">
+                    <span>👥</span>
+                    <span>フレンド</span>
+                </div>
+                <div class="menu-item" data-view="history">
+                    <span>📜</span>
+                    <span>通話履歴</span>
+                </div>
+                <div class="menu-item" id="logoutBtn">
+                    <span>🚪</span>
+                    <span>ログアウト</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div id="homeView">
+                <div class="content-header">
+                    <h1>ようこそ、VideoCallへ</h1>
+                    <p style="color: var(--text-secondary);">新しい通話を開始するか、既存のルームに参加してください。</p>
+                </div>
+
+                <div class="quick-actions">
+                    <div class="action-card" id="createRoomBtn">
+                        <div class="action-icon">➕</div>
+                        <h3>新しいルームを作成</h3>
+                        <p>新しいビデオ通話ルームを作成して、リンクを共有</p>
+                    </div>
+
+                    <div class="action-card" id="joinRoomBtn">
+                        <div class="action-icon">🔗</div>
+                        <h3>ルームに参加</h3>
+                        <p>ルームIDを入力して既存の通話に参加</p>
+                        <div class="room-input-group" onclick="event.stopPropagation()">
+                            <input type="text" id="roomIdInput" placeholder="ルームIDを入力">
+                            <button class="btn btn-primary" id="joinRoomSubmit">参加</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="historyView" style="display: none;">
+                <div class="content-header">
+                    <h1>通話履歴</h1>
+                    <p style="color: var(--text-secondary);">過去の通話記録を確認できます。</p>
+                </div>
+
+                <div class="history-list" id="historyList">
+                    <p style="color: var(--text-secondary); text-align: center; padding: var(--spacing-xl);">
+                        通話履歴を読み込み中...
+                    </p>
+                </div>
+            </div>
+
+            <div id="friendsView" style="display: none;">
+                <div class="content-header">
+                    <h1>フレンド</h1>
+                    <p style="color: var(--text-secondary);">フレンドを追加してDMや通話を開始しましょう。</p>
+                </div>
+
+                <!-- Add Friend Section -->
+                <div
+                    style="background: var(--bg-darker); padding: var(--spacing-lg); border-radius: var(--radius-lg); margin-bottom: var(--spacing-lg);">
+                    <h3 style="margin-bottom: var(--spacing-sm);">フレンドを追加</h3>
+                    <div style="display: flex; gap: var(--spacing-sm);">
+                        <input type="text" id="friendCodeInput" placeholder="フレンドIDを入力"
+                            style="flex: 1; padding: 0.875rem; background: var(--bg-card); border: 2px solid var(--border); border-radius: var(--radius-md); color: var(--text-primary);">
+                        <button class="btn btn-primary" id="addFriendBtn">追加</button>
+                    </div>
+                </div>
+
+                <!-- Pending Requests -->
+                <div id="pendingRequestsSection" style="margin-bottom: var(--spacing-xl); display: none;">
+                    <h2 style="font-size: 1.5rem; margin-bottom: var(--spacing-md);">フレンドリクエスト</h2>
+                    <div id="pendingRequestsList"
+                        style="display: flex; flex-direction: column; gap: var(--spacing-sm);"></div>
+                </div>
+
+                <!-- Friends List -->
+                <div>
+                    <h2 style="font-size: 1.5rem; margin-bottom: var(--spacing-md);">フレンド一覧</h2>
+                    <div id="friendsList"
+                        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--spacing-md);">
+                        <p
+                            style="color: var(--text-secondary); text-align: center; padding: var(--spacing-xl); grid-column: 1 / -1;">
+                            フレンドを読み込み中...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dmView" style="display: none;">
+                <div
+                    style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                    <button class="btn btn-secondary" id="backToFriendsBtn">← 戻る</button>
+                    <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                        <img id="dmFriendAvatar" style="width: 40px; height: 40px; border-radius: 50%;">
+                        <div>
+                            <h2 id="dmFriendName" style="margin: 0;"></h2>
+                            <p id="dmFriendStatus"
+                                style="margin: 0; font-size: 0.875rem; color: var(--text-secondary);"></p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="dmCallBtn" style="margin-left: auto;">📞 通話</button>
+                </div>
+
+                <div
+                    style="background: var(--bg-darker); border-radius: var(--radius-lg); height: 500px; display: flex; flex-direction: column;">
+                    <div id="dmMessages"
+                        style="flex: 1; overflow-y: auto; padding: var(--spacing-md); display: flex; flex-direction: column; gap: var(--spacing-sm);">
+                    </div>
+                    <div
+                        style="padding: var(--spacing-md); border-top: 1px solid var(--border); display: flex; gap: var(--spacing-sm);">
+                        <input type="text" id="dmInput" placeholder="メッセージを入力..."
+                            style="flex: 1; padding: 0.875rem; background: var(--bg-card); border: 2px solid var(--border); border-radius: var(--radius-md); color: var(--text-primary);">
+                        <button class="btn btn-primary" id="sendDmBtn">送信</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script>
+        const API_URL = window.location.origin;
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        const socket = io(API_URL);
+
+        // Check authentication
+        if (!token || !user.id) {
+            window.location.href = '/';
+        }
+
+        // Load user profile
+        document.getElementById('userName').textContent = user.username;
+        document.getElementById('userEmail').textContent = user.email;
+        document.getElementById('userAvatar').src = user.avatar;
+        document.getElementById('userFriendCode').textContent = user.friendCode || '...';
+
+        // View switching
+        const views = {
+            home: document.getElementById('homeView'),
+            history: document.getElementById('historyView'),
+            friends: document.getElementById('friendsView'),
+            dm: document.getElementById('dmView')
+        };
+
+        let currentDmFriend = null;
+        let currentConversationId = null;
+
+        document.querySelectorAll('.menu-item[data-view]').forEach(item => {
+            item.addEventListener('click', () => {
+                const view = item.getAttribute('data-view');
+
+                // Update active state
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+
+                // Show view
+                Object.values(views).forEach(v => v.style.display = 'none');
+                if (views[view]) {
+                    views[view].style.display = 'block';
+
+                    // Load data for specific views
+                    if (view === 'history') {
+                        loadCallHistory();
+                    } else if (view === 'friends') {
+                        loadFriends();
+                    }
+                }
+            });
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/';
+        });
+
+        // Create room
+        document.getElementById('createRoomBtn').addEventListener('click', () => {
+            const roomId = Math.random().toString(36).substring(2, 10);
+            window.location.href = `/call.html?room=${roomId}`;
+        });
+
+        // Join room
+        document.getElementById('joinRoomSubmit').addEventListener('click', () => {
+            const roomId = document.getElementById('roomIdInput').value.trim();
+            if (roomId) {
+                window.location.href = `/call.html?room=${roomId}`;
+            }
+        });
+
+        // ==================== FRIENDS FUNCTIONALITY ====================
+
+        // Add friend
+        document.getElementById('addFriendBtn').addEventListener('click', async () => {
+            const friendCode = document.getElementById('friendCodeInput').value.trim();
+            if (!friendCode) return;
+
+            try {
+                const response = await fetch(`${API_URL}/api/friends/add`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ friendCode })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    alert('フレンドリクエストを送信しました！');
+                    document.getElementById('friendCodeInput').value = '';
+                } else {
+                    alert(data.error || 'エラーが発生しました');
+                }
+            } catch (error) {
+                console.error('Add friend error:', error);
+                alert('フレンド追加に失敗しました');
+            }
+        });
+
+        // Load friends
+        async function loadFriends() {
+            try {
+                const response = await fetch(`${API_URL}/api/friends`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                const friendsList = document.getElementById('friendsList');
+                const pendingRequestsList = document.getElementById('pendingRequestsList');
+                const pendingSection = document.getElementById('pendingRequestsSection');
+
+                // Show pending requests
+                if (data.pendingRequests && data.pendingRequests.length > 0) {
+                    pendingSection.style.display = 'block';
+                    pendingRequestsList.innerHTML = data.pendingRequests.map(req => `
+                        <div style="background: var(--bg-darker); padding: var(--spacing-md); border-radius: var(--radius-md); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                                <img src="${req.from.avatar}" style="width: 40px; height: 40px; border-radius: 50%;">
+                                <div>
+                                    <h4 style="margin: 0;">${req.from.username}</h4>
+                                    <p style="margin: 0; font-size: 0.875rem; color: var(--text-secondary);">ID: ${req.from.friendCode}</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: var(--spacing-sm);">
+                                <button class="btn btn-primary" onclick="acceptFriend('${req.requestId}')">承認</button>
+                                <button class="btn btn-secondary" onclick="rejectFriend('${req.requestId}')">拒否</button>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    pendingSection.style.display = 'none';
+                }
+
+                // Show friends
+                if (data.friends && data.friends.length > 0) {
+                    friendsList.innerHTML = data.friends.map(friend => `
+                        <div style="background: var(--bg-darker); padding: var(--spacing-lg); border-radius: var(--radius-lg); border: 2px solid var(--border); cursor: pointer; transition: var(--transition);" 
+                             onmouseover="this.style.borderColor='var(--primary)'" 
+                             onmouseout="this.style.borderColor='var(--border)'"
+                             onclick="openDm('${friend.id}', '${friend.username}', '${friend.avatar}', '${friend.status}')">
+                            <div style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-sm);">
+                                <img src="${friend.avatar}" style="width: 50px; height: 50px; border-radius: 50%;">
+                                <div style="flex: 1;">
+                                    <h3 style="margin: 0;">${friend.username}</h3>
+                                    <p style="margin: 0; font-size: 0.875rem; color: var(--text-secondary);">
+                                        <span style="color: ${friend.status === 'online' ? 'var(--success)' : 'var(--text-muted)'};">●</span>
+                                        ${friend.status === 'online' ? 'オンライン' : friend.status === 'in-call' ? '通話中' : 'オフライン'}
+                                    </p>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0;">ID: ${friend.friendCode}</p>
+                        </div>
+                    `).join('');
+                } else {
+                    friendsList.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: var(--spacing-xl); grid-column: 1 / -1;">フレンドがいません</p>';
+                }
+            } catch (error) {
+                console.error('Load friends error:', error);
+            }
+        }
+
+        // Accept friend request
+        async function acceptFriend(requestId) {
+            try {
+                const response = await fetch(`${API_URL}/api/friends/accept/${requestId}`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    loadFriends();
+                }
+            } catch (error) {
+                console.error('Accept friend error:', error);
+            }
+        }
+
+        // Reject friend request
+        async function rejectFriend(requestId) {
+            try {
+                const response = await fetch(`${API_URL}/api/friends/reject/${requestId}`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    loadFriends();
+                }
+            } catch (error) {
+                console.error('Reject friend error:', error);
+            }
+        }
+
+        // ==================== DM FUNCTIONALITY ====================
+
+        // Open DM
+        async function openDm(friendId, friendName, friendAvatar, friendStatus) {
+            currentDmFriend = friendId;
+
+            document.getElementById('dmFriendName').textContent = friendName;
+            document.getElementById('dmFriendAvatar').src = friendAvatar;
+            document.getElementById('dmFriendStatus').textContent =
+                friendStatus === 'online' ? '🟢 オンライン' :
+                    friendStatus === 'in-call' ? '📞 通話中' : '⚫ オフライン';
+
+            // Show DM view
+            Object.values(views).forEach(v => v.style.display = 'none');
+            views.dm.style.display = 'block';
+
+            // Load conversation
+            await loadConversation(friendId);
+        }
+
+        // Load conversation
+        async function loadConversation(friendId) {
+            try {
+                const response = await fetch(`${API_URL}/api/dm/conversations`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                const conversation = data.conversations.find(c => c.friend.id === friendId);
+
+                if (conversation) {
+                    currentConversationId = conversation.id;
+                    await loadMessages(conversation.id);
+                } else {
+                    document.getElementById('dmMessages').innerHTML =
+                        '<p style="color: var(--text-secondary); text-align: center;">メッセージを送信して会話を開始しましょう</p>';
+                }
+            } catch (error) {
+                console.error('Load conversation error:', error);
+            }
+        }
+
+        // Load messages
+        async function loadMessages(conversationId) {
+            try {
+                const response = await fetch(`${API_URL}/api/dm/${conversationId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                const messagesDiv = document.getElementById('dmMessages');
+
+                if (data.conversation.messages.length > 0) {
+                    messagesDiv.innerHTML = data.conversation.messages.map(msg => {
+                        const isMe = msg.senderId === user.id;
+                        const time = new Date(msg.timestamp).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
+
+                        return `
+                            <div style="display: flex; justify-content: ${isMe ? 'flex-end' : 'flex-start'};">
+                                <div style="background: ${isMe ? 'var(--primary)' : 'var(--bg-card)'}; padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-md); max-width: 70%;">
+                                    <p style="margin: 0; word-wrap: break-word;">${msg.content}</p>
+                                    <p style="margin: 0.25rem 0 0 0; font-size: 0.75rem; opacity: 0.7;">${time}</p>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                } else {
+                    messagesDiv.innerHTML = '<p style="color: var(--text-secondary); text-align: center;">メッセージがありません</p>';
+                }
+
+                // Mark as read
+                await fetch(`${API_URL}/api/dm/${conversationId}/read`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+            } catch (error) {
+                console.error('Load messages error:', error);
+            }
+        }
+
+        // Send DM
+        document.getElementById('sendDmBtn').addEventListener('click', sendDm);
+        document.getElementById('dmInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendDm();
+        });
+
+        async function sendDm() {
+            const message = document.getElementById('dmInput').value.trim();
+            if (!message || !currentDmFriend) return;
+
+            try {
+                const response = await fetch(`${API_URL}/api/dm/send`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        friendId: currentDmFriend,
+                        message
+                    })
+                });
+
+                if (response.ok) {
+                    document.getElementById('dmInput').value = '';
+                    if (currentConversationId) {
+                        await loadMessages(currentConversationId);
+                    } else {
+                        await loadConversation(currentDmFriend);
+                    }
+                }
+            } catch (error) {
+                console.error('Send DM error:', error);
+            }
+        }
+
+        // DM Call
+        document.getElementById('dmCallBtn').addEventListener('click', () => {
+            if (currentDmFriend) {
+                const roomId = `dm-${Math.min(user.id, currentDmFriend)}-${Math.max(user.id, currentDmFriend)}`;
+                window.location.href = `/call.html?room=${roomId}`;
+            }
+        });
+
+        // Back to friends
+        document.getElementById('backToFriendsBtn').addEventListener('click', () => {
+            Object.values(views).forEach(v => v.style.display = 'none');
+            views.friends.style.display = 'block';
+            document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+            document.querySelector('[data-view="friends"]').classList.add('active');
+        });
+
+        // Socket.IO real-time updates
+        socket.on(`friend-request-${user.id}`, (data) => {
+            if (views.friends.style.display === 'block') {
+                loadFriends();
+            }
+        });
+
+        socket.on(`friend-accepted-${user.id}`, (data) => {
+            if (views.friends.style.display === 'block') {
+                loadFriends();
+            }
+        });
+
+        socket.on(`dm-${user.id}`, async (data) => {
+            if (currentConversationId === data.conversationId) {
+                await loadMessages(currentConversationId);
+            }
+        });
+
+        // Load call history
+        async function loadCallHistory() {
+            try {
+                const response = await fetch(`${API_URL}/api/calls/history`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                const historyList = document.getElementById('historyList');
+
+                if (data.calls && data.calls.length > 0) {
+                    historyList.innerHTML = data.calls.map(call => {
+                        const date = new Date(call.startedAt);
+                        const duration = Math.floor(call.duration / 60);
+                        const participants = call.participants.map(p => p.username).join(', ');
+
+                        return `
+              <div class="history-item">
+                <div class="history-info">
+                  <div class="history-icon">${call.callType === 'video' ? '🎥' : '🎤'}</div>
+                  <div class="history-details">
+                    <h4>${participants}</h4>
+                    <p>${date.toLocaleString('ja-JP')}</p>
+                  </div>
+                </div>
+                <div class="history-duration">${duration}分</div>
+              </div>
+            `;
+                    }).join('');
+                } else {
+                    historyList.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: var(--spacing-xl);">通話履歴がありません</p>';
+                }
+            } catch (error) {
+                console.error('Failed to load call history:', error);
+            }
+        }
+    </script>
+</body>
+
+</html>

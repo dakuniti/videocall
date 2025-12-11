@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VideoCall - プロフェッショナルなビデオ通話プラットフォーム</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="animated-bg"></div>
+  
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <div class="logo">📞 VideoCall</div>
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" id="loginBtn">ログイン</button>
+          <button class="btn btn-primary" id="registerBtn">新規登録</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>次世代のビデオ通話体験</h1>
+        <p>高品質なビデオ・音声通話、画面共有、リアルタイムチャット。すべてがブラウザで完結。</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" id="getStartedBtn">今すぐ始める</button>
+          <button class="btn btn-secondary" id="learnMoreBtn">詳しく見る</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <h2>主な機能</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🎥</div>
+            <h3>HD ビデオ通話</h3>
+            <p>クリアで高品質なビデオ通話。1対1からグループ通話まで対応。</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">🖥️</div>
+            <h3>画面共有</h3>
+            <p>プレゼンテーションやコラボレーションに最適な画面共有機能。</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>リアルタイムチャット</h3>
+            <p>通話中にテキストメッセージを送信。ファイル共有も可能。</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>セキュア接続</h3>
+            <p>エンドツーエンド暗号化でプライバシーを保護。</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>クロスプラットフォーム</h3>
+            <p>PC、タブレット、スマートフォンで利用可能。</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>高速接続</h3>
+            <p>WebRTCによる低遅延のピアツーピア接続。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>ログイン</h2>
+        <button class="close-modal" data-modal="loginModal">&times;</button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">メールアドレス</label>
+          <input type="email" id="loginEmail" required placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">パスワード</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••">
+        </div>
+        <div class="error-message" id="loginError"></div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+          ログイン
+        </button>
+        <div class="form-footer">
+          アカウントをお持ちでない方は <a href="#" id="switchToRegister">新規登録</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal" id="registerModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>新規登録</h2>
+        <button class="close-modal" data-modal="registerModal">&times;</button>
+      </div>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="registerUsername">ユーザー名</label>
+          <input type="text" id="registerUsername" required placeholder="username" minlength="3">
+        </div>
+        <div class="form-group">
+          <label for="registerEmail">メールアドレス</label>
+          <input type="email" id="registerEmail" required placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">パスワード</label>
+          <input type="password" id="registerPassword" required placeholder="••••••••" minlength="6">
+        </div>
+        <div class="error-message" id="registerError"></div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+          登録する
+        </button>
+        <div class="form-footer">
+          既にアカウントをお持ちの方は <a href="#" id="switchToLogin">ログイン</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
